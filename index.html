@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مليونية الصلاة على النبي</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-green: #0a5d36;
+            --light-green: #17b169;
+            --gold: #d4af37;
+            --light-gold: #f1e5ac;
+            --dark-gold: #b8860b;
+            --white: #ffffff;
+            --light-bg: #f8f9f8;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%23f0f8f0"/><path d="M0,0 L100,100" stroke="%23e0f0e0" stroke-width="1"/><path d="M100,0 L0,100" stroke="%23e0f0e0" stroke-width="1"/></svg>');
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .box {
+            background: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 25px;
+            border: 1px solid var(--light-green);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+        }
+        
+        .box-header {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--gold);
+            text-align: center;
+            position: relative;
+        }
+        
+        .box-header::after {
+            content: "";
+            position: absolute;
+            bottom: -2px;
+            right: 0;
+            width: 60px;
+            height: 2px;
+            background: var(--light-green);
+        }
+        
+        .box-header i {
+            color: var(--gold);
+            margin-left: 10px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-green) 0%, var(--light-green) 100%);
+            color: var(--white);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="50" height="50" viewBox="0 0 50 50"><text x="5" y="30" font-family="Arial" font-size="24" fill="%23ffffff20">ﷺ</text></svg>');
+            background-repeat: repeat;
+            z-index: 0;
+        }
+        
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        header h1 i {
+            color: var(--gold);
+            margin-left: 10px;
+        }
+        
+        header p {
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .goal-info {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            background-color: rgba(255, 255, 255, 0.2);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .goal-item {
+            text-align: center;
+            padding: 15px;
+        }
+        
+        .goal-item h3 {
+            font-size: 1.8rem;
+            color: var(--light-gold);
+            margin-bottom: 5px;
+        }
+        
+        .goal-item p {
+            margin: 0;
+            font-size: 1rem;
+        }
+        
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            margin-bottom: 25px;
+        }
+        
+        .counter-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 2px solid var(--light-green);
+            border-radius: 8px;
+            font-size: 1.2rem;
+            text-align: center;
+            transition: border-color 0.3s;
+        }
+        
+        .input-group input:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        .btn {
+            background: linear-gradient(to bottom, var(--gold), var(--dark-gold));
+            color: var(--white);
+            border: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 8px;
+            font-weight: bold;
+            display: inline-block;
+            width: auto;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(to bottom, var(--dark-gold), var(--gold));
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+            transform: translateY(-2px);
+        }
+        
+        .btn-green {
+            background: linear-gradient(to bottom, var(--light-green), var(--primary-green));
+        }
+        
+        .btn-green:hover {
+            background: linear-gradient(to bottom, var(--primary-green), var(--light-green));
+        }
+        
+        .participants-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .participants-list {
+            max-height: 400px;
+            overflow-y: auto;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        
+        .participant-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: background-color 0.3s;
+            border-radius: 6px;
+        }
+        
+        .participant-item:hover {
+            background-color: #f0f8f0;
+        }
+        
+        .participant-rank {
+            width: 45px;
+            height: 45px;
+            background: var(--gold);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        
+        .participant-info {
+            flex: 1;
+            padding: 0 18px;
+            text-align: right;
+        }
+        
+        .participant-name {
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        .participant-date {
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        .participant-count {
+            font-weight: bold;
+            color: var(--primary-green);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .top-three .participant-rank {
+            background: linear-gradient(to bottom, var(--gold), var(--dark-gold));
+            width: 55px;
+            height: 55px;
+            font-size: 1.4rem;
+        }
+        
+        .progress-bar {
+            height: 35px;
+            background-color: #e0e0e0;
+            border-radius: 18px;
+            margin: 25px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--light-green), var(--primary-green));
+            border-radius: 18px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+            font-size: 1.1rem;
+        }
+        
+        .admin-panel {
+            background: linear-gradient(135deg, #fff9e6 0%, #fff1cc 100%);
+            border: 2px dashed var(--gold);
+            display: none;
+        }
+        
+        .admin-panel h3 {
+            color: var(--primary-green);
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: var(--primary-green);
+        }
+        
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            border-color: var(--gold);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.2);
+        }
+        
+        .wisdom-section {
+            background: linear-gradient(135deg, #f9f5e9 0%, #f5f0e1 100%);
+            border: 1px solid var(--gold);
+        }
+        
+        .wisdom-content {
+            font-size: 1.4rem;
+            line-height: 1.9;
+            color: #5a4b32;
+            font-weight: 500;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .wisdom-ref {
+            margin-top: 15px;
+            font-style: italic;
+            color: var(--dark-gold);
+            text-align: left;
+            font-size: 1.1rem;
+        }
+        
+        .prayer-for-omar {
+            background: linear-gradient(135deg, #e6f7ee 0%, #d1f2e1 100%);
+            border-right: 5px solid var(--light-green);
+        }
+        
+        .prayer-for-omar h4 {
+            color: var(--primary-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .prayer-for-omar h4 i {
+            margin-left: 10px;
+            color: var(--gold);
+        }
+        
+        .prayer-text {
+            font-size: 1.3rem;
+            color: #0a5d36;
+            line-height: 1.8;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .prayer-item {
+            padding: 12px;
+            margin: 10px 0;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 8px;
+            border-right: 3px solid var(--light-green);
+        }
+        
+        .admin-login {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .admin-toggle {
+            background: transparent;
+            color: var(--primary-green);
+            border: 2px solid var(--primary-green);
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+        }
+        
+        .admin-toggle:hover {
+            background: var(--primary-green);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 25px;
+            margin-top: 35px;
+            color: var(--primary-green);
+            border-top: 1px solid var(--light-green);
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            .goal-item h3 {
+                font-size: 1.5rem;
+            }
+            
+            .goal-info {
+                flex-direction: column;
+            }
+        }
+        
+        .decoration {
+            text-align: center;
+            margin: 25px 0;
+            color: var(--primary-green);
+        }
+        
+        .islamic-pattern {
+            font-size: 2.2rem;
+            letter-spacing: 12px;
+            color: var(--gold);
+            margin-bottom: 15px;
+        }
+        
+        .text-center {
+            text-align: center;
+        }
+        
+        .prayers-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-mosque"></i> مليونية الصلاة على النبي</h1>
+            <p>انضم إلى التحدي وسجل صلواتك على سيدنا محمد صلى الله عليه وسلم</p>
+            
+            <div class="goal-info">
+                <div class="goal-item">
+                    <h3 id="total-counter">٠</h3>
+                    <p>عدد الصلوات المسجلة</p>
+                </div>
+                <div class="goal-item">
+                    <h3>١,٠٠٠,٠٠٠</h3>
+                    <p>الهدف</p>
+                </div>
+                <div class="goal-item">
+                    <h3 id="remaining-days">٣٠</h3>
+                    <p>الأيام المتبقية</p>
+                </div>
+            </div>
+        </header>
+        
+        <div class="decoration">
+            <div class="islamic-pattern">ﷺ</div>
+            <p>«من صلى عليَّ صلاةً واحدةً صلى الله عليه عشرًا»</p>
+        </div>
+        
+        <div class="box wisdom-section">
+            <div class="box-header">
+                <h3><i class="fas fa-lightbulb"></i> حكمة اليوم</h3>
+            </div>
+            <div class="wisdom-content" id="wisdom-text">
+                "اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد"
+            </div>
+            <div class="wisdom-ref" id="wisdom-ref">الحديث الشريف</div>
+        </div>
+        
+        <div class="box prayer-for-omar">
+            <div class="box-header">
+                <h3><i class="fas fa-hands-praying"></i> أدعية لعمر</h3>
+            </div>
+            <div class="prayers-container">
+                <div class="prayer-item">
+                    <div class="prayer-text">اللهم وفقه في دراسته وعمله</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-text">اللهم اهديه ويسر له الخير حيث كان</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-text">اللهم احفظه من كل مكروه وسوء</div>
+                </div>
+                <div class="prayer-item">
+                    <div class="prayer-text">اللهم ارزقه الصحة والعافية والنجاح</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="main-content">
+            <div class="box counter-section">
+                <div class="box-header">
+                    <h3><i class="fas fa-pen"></i> سجل صلواتك</h3>
+                </div>
+                
+                <div class="input-group">
+                    <label for="name">اسمك</label>
+                    <input type="text" id="name" placeholder="أدخل اسمك">
+                </div>
+                
+                <div class="input-group">
+                    <label for="count">عدد الصلوات</label>
+                    <input type="number" id="count" min="1" value="1" placeholder="عدد الصلوات">
+                </div>
+                
+                <div class="text-center">
+                    <button class="btn" onclick="addPrayer()">سجل الصلوات</button>
+                </div>
+                
+                <div class="progress-bar">
+                    <div class="progress" id="progress-bar"></div>
+                </div>
+                
+                <p id="progress-text" class="text-center">0% من الهدف</p>
+            </div>
+            
+            <div class="box participants-section">
+                <div class="box-header">
+                    <h3><i class="fas fa-trophy"></i> ترتيب المشاركين</h3>
+                </div>
+                
+                <div class="participants-list" id="participants-list">
+                    <!-- سيتم ملء هذه القائمة بالمشاركين عبر JavaScript -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="admin-login">
+            <button class="admin-toggle" onclick="toggleAdminLogin()">الدخول كمسؤول</button>
+        </div>
+        
+        <div class="box admin-panel" id="admin-panel">
+            <div class="box-header">
+                <h3><i class="fas fa-lock"></i> لوحة الإدارة (للمشرف)</h3>
+            </div>
+            
+            <div class="form-group">
+                <label for="admin-password">كلمة المرور</label>
+                <input type="password" id="admin-password" placeholder="أدخل كلمة المرور">
+            </div>
+            
+            <div id="admin-content" style="display: none;">
+                <div class="form-group">
+                    <label for="admin-name">اسم المشارك</label>
+                    <input type="text" id="admin-name" placeholder="اسم المشارك">
+                </div>
+                <div class="form-group">
+                    <label for="admin-count">عدد الصلوات</label>
+                    <input type="number" id="admin-count" placeholder="عدد الصلوات">
+                </div>
+                <div class="form-group">
+                    <label for="admin-age">العمر (اختياري)</label>
+                    <input type="number" id="admin-age" placeholder="العمر">
+                </div>
+                <div class="text-center">
+                    <button class="btn" onclick="adminAddPrayer()">إضافة/تعديل</button>
+                    <button class="btn btn-green" onclick="clearData()">مسح جميع البيانات</button>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>مليونية الصلاة على النبي صلى الله عليه وسلم - 2023</p>
+        </footer>
+    </div>
+
+    <script>
+        // بيانات التطبيق
+        let participants = JSON.parse(localStorage.getItem('prayerParticipants')) || [];
+        const totalPrayersElement = document.getElementById('total-counter');
+        const progressBar = document.getElementById('progress-bar');
+        const progressText = document.getElementById('progress-text');
+        const participantsList = document.getElementById('participants-list');
+        const remainingDaysElement = document.getElementById('remaining-days');
+        const wisdomText = document.getElementById('wisdom-text');
+        const wisdomRef = document.getElementById('wisdom-ref');
+        
+        // مجموعة من الأدعية والأحكام والآيات
+        const wisdoms = [
+            { text: "اللهم صل على محمد وعلى آل محمد كما صليت على إبراهيم وعلى آل إبراهيم إنك حميد مجيد", ref: "الحديث الشريف" },
+            { text: "رحم الله امرأً صلى عليّ عشراً حين يصبح وعشراً حين يمسي", ref: "حديث شريف" },
+            { text: "إن الله وملائكته يصلون على النبي يا أيها الذين آمنوا صلوا عليه وسلموا تسليماً", ref: "سورة الأحزاب: 56" },
+            { text: "من صلى علي صلاة واحدة صلى الله عليه عشر صلوات، وحط عنه عشر خطيئات، ورفع له عشر درجات", ref: "حديث شريف" },
+            { text: "أكثروا من الصلاة عليّ فإنها نور في القبر ونور على الصراط", ref: "حديث شريف" },
+            { text: "إن الصلاة على النبي من أفضل العبادات وأجل القربات", ref: "ابن القيم" },
+            { text: "أقربكم مني مجلساً يوم القيامة أكثركم عليّ صلاة", ref: "حديث شريف" },
+            { text: "الصلاة على النبي صلى الله عليه وسلم تمحى بها الخطايا وتقال بها العثرات", ref: "حكمة" }
+        ];
+        
+        // تهيئة التطبيق
+        function initApp() {
+            updateTotalPrayers();
+            renderParticipantsList();
+            updateRemainingDays();
+            showRandomWisdom();
+            
+            // تغيير الحكمة كل 30 ثانية
+            setInterval(showRandomWisdom, 30000);
+        }
+        
+        // عرض حكمة عشوائية
+        function showRandomWisdom() {
+            const randomIndex = Math.floor(Math.random() * wisdoms.length);
+            const wisdom = wisdoms[randomIndex];
+            
+            wisdomText.textContent = wisdom.text;
+            wisdomRef.textContent = wisdom.ref;
+        }
+        
+        // تحديث العداد الرئيسي
+        function updateTotalPrayers() {
+            const totalPrayers = participants.reduce((total, participant) => total + participant.count, 0);
+            totalPrayersElement.textContent = totalPrayers.toLocaleString();
+            
+            // تحديث شريط التقدم
+            const progressPercent = Math.min((totalPrayers / 1000000) * 100, 100);
+            progressBar.style.width = `${progressPercent}%`;
+            progressBar.textContent = `${progressPercent.toFixed(1)}%`;
+            progressText.textContent = `${totalPrayers.toLocaleString()} من 1,000,000 صلاة (${progressPercent.toFixed(1)}%)`;
+        }
+        
+        // تقدير الأيام المتبقية
+        function updateRemainingDays() {
+            const totalPrayers = participants.reduce((total, participant) => total + participant.count, 0);
+            const averageDaily = totalPrayers > 0 ? totalPrayers / 30 : 1000; // افتراضي 1000 إذا لم يكن هناك بيانات
+            const remainingPrayers = 1000000 - totalPrayers;
+            const remainingDays = Math.ceil(remainingPrayers / averageDaily);
+            
+            remainingDaysElement.textContent = remainingDays;
+        }
+        
+        // عرض قائمة المشاركين
+        function renderParticipantsList() {
+            // ترتيب المشاركين حسب عدد الصلوات
+            participants.sort((a, b) => b.count - a.count);
+            
+            participantsList.innerHTML = '';
+            
+            if (participants.length === 0) {
+                participantsList.innerHTML = '<div class="text-center" style="padding: 20px; color: #666;">لا يوجد مشاركين بعد</div>';
+                return;
+            }
+            
+            participants.forEach((participant, index) => {
+                const participantElement = document.createElement('div');
+                participantElement.className = `participant-item ${index < 3 ? 'top-three' : ''}`;
+                
+                participantElement.innerHTML = `
+                    <div class="participant-rank">${index + 1}</div>
+                    <div class="participant-info">
+                        <div class="participant-name">${participant.name}</div>
+                        <div class="participant-date">${new Date(participant.date).toLocaleDateString('ar-EG')}</div>
+                    </div>
+                    <div class="participant-count">${participant.count.toLocaleString()}</div>
+                `;
+                
+                participantsList.appendChild(participantElement);
+            });
+        }
+        
+        // إضافة صلوات جديدة
+        function addPrayer() {
+            const nameInput = document.getElementById('name');
+            const countInput = document.getElementById('count');
+            
+            const name = nameInput.value.trim();
+            let count = parseInt(countInput.value);
+            
+            if (!name) {
+                alert('الرجاء إدخال اسمك');
+                return;
+            }
+            
+            if (isNaN(count) || count <= 0) {
+                alert('الرجاء إدخال عدد صحيح من الصلوات');
+                return;
+            }
+            
+            // البحث إذا كان المشارك موجوداً مسبقاً
+            const existingIndex = participants.findIndex(p => p.name === name);
+            
+            if (existingIndex !== -1) {
+                // إذا كان موجوداً، نضيف إلى العدد الحالي
+                participants[existingIndex].count += count;
+                participants[existingIndex].date = new Date().toISOString();
+            } else {
+                // إذا كان جديداً، نضيف مشاركاً جديداً
+                participants.push({
+                    name: name,
+                    count: count,
+                    date: new Date().toISOString()
+                });
+            }
+            
+            // حفظ البيانات وتحديث الواجهة
+            saveData();
+            updateTotalPrayers();
+            renderParticipantsList();
+            updateRemainingDays();
+            
+            // إعادة تعيين الحقل
+            countInput.value = '1';
+            
+            // عرض رسالة تأكيد
+            alert(`تم تسجيل ${count} صلاة على النبي صلى الله عليه وسلم بنجاح!`);
+        }
+        
+        // إظهار/إخفاء لوحة المدير
+        function toggleAdminLogin() {
+            const adminPanel = document.getElementById('admin-panel');
+            if (adminPanel.style.display === 'block') {
+                adminPanel.style.display = 'none';
+            } else {
+                adminPanel.style.display = 'block';
+            }
+        }
+        
+        // التحقق من كلمة المرور
+        function checkAdminPassword() {
+            const password = document.getElementById('admin-password').value;
+            if (password === "عمر الراوي") {
+                document.getElementById('admin-content').style.display = 'block';
+                return true;
+            } else {
+                alert('كلمة المرور غير صحيحة');
+                return false;
+            }
+        }
+        
+        // إضافة/تعديل من قبل المدير
+        function adminAddPrayer() {
+            if (!checkAdminPassword()) return;
+            
+            const name = document.getElementById('admin-name').value.trim();
+            const count = parseInt(document.getElementById('admin-count').value);
+            const age = document.getElementById('admin-age').value;
+            
+            if (!name || isNaN(count)) {
+                alert('الرجاء إدخال اسم وعدد صلوات صحيح');
+                return;
+            }
+            
+            const existingIndex = participants.findIndex(p => p.name === name);
+            
+            if (existingIndex !== -1) {
+                // تحديث البيانات الموجودة
+                participants[existingIndex].count = count;
+                if (age) participants[existingIndex].age = age;
+            } else {
+                // إضافة جديد
+                participants.push({
+                    name: name,
+                    count: count,
+                    age: age || null,
+                    date: new Date().toISOString()
+                });
+            }
+            
+            saveData();
+            updateTotalPrayers();
+            renderParticipantsList();
+            updateRemainingDays();
+            
+            // إعادة تعيين الحقول
+            document.getElementById('admin-name').value = '';
+            document.getElementById('admin-count').value = '';
+            document.getElementById('admin-age').value = '';
+            
+            alert('تمت العملية بنجاح!');
+        }
+        
+        // حفظ البيانات في localStorage
+        function saveData() {
+            localStorage.setItem('prayerParticipants', JSON.stringify(participants));
+        }
+        
+        // مسح جميع البيانات
+        function clearData() {
+            if (!checkAdminPassword()) return;
+            
+            if (confirm('هل أنت متأكد من أنك تريد مسح جميع البيانات؟ لا يمكن التراجع عن هذا الإجراء.')) {
+                participants = [];
+                saveData();
+                updateTotalPrayers();
+                renderParticipantsList();
+                updateRemainingDays();
+                alert('تم مسح جميع البيانات');
+            }
+        }
+        
+        // تهيئة التطبيق عند تحميل الصفحة
+        window.onload = initApp;
+    </script>
+</body>
+</html>
